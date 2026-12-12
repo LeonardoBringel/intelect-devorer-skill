@@ -14,7 +14,7 @@ Até dois parágrafos. O erro clássico do STAR é gastar tempo demais aqui: det
 ---
 O que a task precisava entregar e **como saber que terminou**: o objetivo, os critérios de pronto, as restrições e o que ficou fora de escopo de propósito.
 
-Com spec, os requisitos entram traduzidos e agrupados por comportamento — o enunciado, não o id; um bullet por comportamento, não um por critério EARS. Sem spec, escreva os critérios que você usaria para dizer que a task terminou. A seção nunca fica vazia, porque é contra ela que o leitor lê o Resultado: o que foi entregue, o que mudou no caminho e o que ficou de fora.
+Com `spec.md`, os requisitos entram traduzidos e agrupados por comportamento — o enunciado, não o id; um bullet por comportamento, não um por critério EARS. A thyg dimensiona o trabalho antes de produzir artefatos: no tamanho Pequeno a spec é uma linha no chat e não há `spec.md`; no Médio o design e as tarefas ficam inline, sem `design.md` nem `tasks.md`. Nesses casos, tire da conversa da sessão o conteúdo que o artefato ausente teria. Sem spec nenhuma, escreva os critérios que você usaria para dizer que a task terminou. A seção nunca fica vazia, porque é contra ela que o leitor lê o Resultado: o que foi entregue, o que mudou no caminho e o que ficou de fora.
 
 ## Ação
 ---
@@ -36,7 +36,7 @@ O que o trabalho **mudou no projeto**, como resposta à Situação: o problema q
 - **Consequências e trade-offs**: o que se aceitou perder, a restrição nova, o comportamento que mudou sem ter sido pedido. É a parte que o diff não conta e que o leitor mais precisa antes de mexer de novo no mesmo código.
 - **O que ficou de fora** ou falhou, e para onde foi: pendência do projeto, task futura, decisão adiada com o motivo.
 
-**Validação não é resultado.** Contagem de testes, gate verde, `pre-commit`, falhas injetadas, tag e hash de release não entram no Resultado nem em outra seção da task: provam que o trabalho está correto, não dizem o que ele mudou, e o repositório já guarda esse registro. Frase que caberia no Resultado de qualquer outra task — *134 testes passam*, *gate verde* — não diz nada sobre esta.
+**Validação não é resultado.** Contagem de testes, gate verde, `pre-commit`, falhas injetadas, o veredito PASS do `validation.md`, a contagem de mutantes mortos do sensor de mutação, tag e hash de release não entram no Resultado nem em outra seção da task: provam que o trabalho está correto, não dizem o que ele mudou, e o repositório já guarda esse registro. Frase que caberia no Resultado de qualquer outra task — *134 testes passam*, *gate verde* — não diz nada sobre esta.
 
 ## Aprendizados
 ---
@@ -44,17 +44,27 @@ Lista de wikilinks para as notas de `lessons/` e `knowledge/` que a task rendeu.
 
 ## Da spec para o STAR
 ---
-Quando a task veio de um fluxo *spec driven*, cada artefato alimenta uma seção — sempre traduzido, nunca referenciado (`rules/autossuficiencia.md`):
+Quando a task veio da *thyg*, cada artefato alimenta uma seção — sempre traduzido, nunca referenciado. Onde encontrar os artefatos, fora do repositório, está em `rules/autossuficiencia.md`. Artefato que o tamanho do trabalho dispensou tem o conteúdo na conversa da sessão.
 
 | Artefato | Alimenta |
 |---|---|
-| `spec.md` — problema, contexto, motivação | Situação |
-| `spec.md` — requisitos, critérios de aceite, fora de escopo | Tarefa |
-| `design.md` — escolhas de arquitetura | Ação, como o porquê das escolhas; Decisões técnicas do projeto, se valem além da task |
-| `design.md` — alternativas descartadas, trade-offs, riscos | Resultado, como o porquê da solução e o custo aceito |
+| `spec.md` — Problema | Situação |
+| `spec.md` — Objetivos, Critérios de Aceite, Casos de Borda, Fora de Escopo, Critérios de Sucesso | Tarefa |
+| `spec.md` — Premissas e Questões em Aberto | Tarefa; o que ficou sem resposta vai para as Pendências do projeto |
+| `context.md` — Decisões de Implementação | Ação; Decisões técnicas do projeto, se valem além da task |
+| `context.md` — Ideias Adiadas | Pendências do projeto |
+| `design.md` — Decisões Técnicas | Ação, como o porquê das escolhas; Decisões técnicas do projeto |
+| `design.md` — Riscos e Pontos de Atenção | Resultado, como custo aceito |
 | `tasks.md` e os commits | Ação |
-| verificação, testes, validação manual | nenhuma seção |
-| `STATE.md` — decisões e adiamentos | Ação ou Resultado; Pendências do projeto, se ficou algo em aberto |
+| `validation.md` — veredito, gate, sensor de mutação | nenhuma seção |
+| `validation.md` — plano de correção não executado, lacuna aberta, problema de UAT aberto | Resultado, no que ficou de fora; Pendências do projeto |
+| `state.md` — seção `## Decisões` | Ação ou Resultado; Decisões técnicas do projeto |
+| `state.md` — seção `## Handoff` | nenhuma seção |
+| lição que a thyg registrou na sessão (`lessons.md`) | candidata a nota de `lessons/`; seção Aprendizados da task e da nota principal do projeto |
+
+A lição da thyg passa pelo critério de classificação do vault (`rules/classificacao.md`), seja qual for o status dela na thyg. Se virar nota de `lessons/`, o enunciado é a regra em prosa, sem o id `L-NNN`, e a nota entra pelo wikilink na seção Aprendizados da task e da nota principal do projeto.
+
+A mesma decisão costuma aparecer no `design.md` e no `state.md`. Na nota ela entra uma vez, como decisão com motivo.
 
 ## Orçamento: limite, não meta
 ---
@@ -69,7 +79,7 @@ Errado — a Situação delega o contexto à spec:
 ```markdown
 ## Situação
 ---
-Implementação da feature de performance conforme `.specs/features/performance/spec.md`.
+Implementação da feature de performance conforme `<thyg_specs_dir>/my-finance/features/performance/spec.md`.
 ```
 
 Certo — o problema e a consequência, lidos sem abrir nada:
